@@ -136,7 +136,7 @@ class DrawerView(
             gravity = Gravity.CENTER
             setOnTouchListener { v, e -> onIndexTouch(v, e) }
         }
-        body.addView(index, FrameLayout.LayoutParams(context.dp(26), MATCH, Gravity.END))
+        body.addView(index, FrameLayout.LayoutParams(context.dp(36), MATCH, Gravity.END))
         addView(body, lp(MATCH, 0, 1f))
 
         refresh()
@@ -247,7 +247,7 @@ class DrawerView(
         index.removeAllViews()
         index.visibility = if (visible && letterPos.isNotEmpty()) VISIBLE else GONE
         for (c in letterPos.keys) {
-            index.addView(context.label(c.toString(), 11f, Palette.MUTED, Fonts.mono).apply {
+            index.addView(context.label(c.toString(), 13f, Palette.MUTED, Fonts.medium).apply {
                 gravity = Gravity.CENTER
                 tag = c
             }, lp(MATCH, WRAP))
@@ -434,10 +434,10 @@ class DrawerView(
                 isSingleLine = true
             }
             when (val r = rows[position]) {
-                is Row.Section -> tv.style(r.title, 11f, Palette.MUTED, Fonts.mono, top = 16, bottom = 6).also {
-                    tv.letterSpacing = 0.12f
+                is Row.Section -> tv.style(r.title, 14f, Palette.MUTED, Fonts.medium, top = 16, bottom = 6).also {
+                    tv.letterSpacing = 0f
                 }
-                is Row.Letter -> tv.style(r.c.toString(), 12f, Palette.ACCENT, Fonts.mono, top = 14, bottom = 4)
+                is Row.Letter -> tv.style(r.c.toString(), 14f, Palette.ACCENT, Fonts.medium, top = 14, bottom = 4)
                 is Row.FolderRow -> {
                     tv.style("", 18f, Palette.TEXT, Fonts.medium, top = 10, bottom = 10)
                     tv.text = arrowText(if (r.open) "▾ " else "▸ ", "${r.folder.name}  ", "${r.count}")
@@ -458,7 +458,7 @@ class DrawerView(
                     tv.text = arrowText("› ", r.syntax.padEnd(12), r.what)
                 }
             }
-            tv.letterSpacing = if (rows[position] is Row.Section) 0.12f else 0f
+            tv.letterSpacing = 0f
             tv.layoutParams = AbsListView.LayoutParams(MATCH, WRAP)
             // ícone do app à esquerda (opção em Configurações)
             val icon = (rows[position] as? Row.AppRow)?.takeIf { showIcons }?.let { repo.icon(it.app) }

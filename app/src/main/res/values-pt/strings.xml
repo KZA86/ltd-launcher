@@ -12,16 +12,16 @@
     <string name="greet_morning">bom dia</string>
     <string name="greet_afternoon">boa tarde</string>
     <string name="greet_evening">boa noite</string>
-    <string name="sec_priorities">PRIORIDADES</string>
-    <string name="sec_reviews">REVISÕES</string>
-    <string name="sec_today">HOJE</string>
-    <string name="sec_daily">METAS DIÁRIAS</string>
-    <string name="sec_monthly">METAS DO MÊS</string>
+    <string name="sec_priorities">Prioridades</string>
+    <string name="sec_reviews">Revisões</string>
+    <string name="sec_today">Hoje</string>
+    <string name="sec_daily">Metas diárias</string>
+    <string name="sec_monthly">Metas do mês</string>
     <string name="empty_title">Nada por aqui ainda.</string>
     <string name="empty_hint">Toque em + para criar uma tarefa ou meta.</string>
     <string name="add">adicionar</string>
-    <string name="vol_on">◉ VOL  ↓↑ mover · segure ↓ marcar</string>
-    <string name="vol_off">○ VOL</string>
+    <string name="vol_on">◉ volume  ↓↑ mover · segure ↓ marcar</string>
+    <string name="vol_off">○ volume</string>
     <string name="tag_study">estudo</string>
     <string name="tag_focus_today">⏱ %1$d min hoje</string>
     <string name="tag_reviews_on_done">↻ %1$d revisões ao concluir</string>
@@ -35,9 +35,9 @@
         <item quantity="one">atrasada %1$d dia</item>
         <item quantity="other">atrasada %1$d dias</item>
     </plurals>
-    <string name="progress_day">DIA</string>
-    <string name="progress_month">MÊS</string>
-    <string name="progress_year">ANO</string>
+    <string name="progress_day">Dia</string>
+    <string name="progress_month">Mês</string>
+    <string name="progress_year">Ano</string>
 
     <string name="menu_pin">★ Fixar como prioridade</string>
     <string name="menu_unpin">Tirar das prioridades</string>
@@ -75,8 +75,8 @@
     <string name="review_due_text">Abra o To!Do para ver o que revisar.</string>
 
     <string name="focus_free">Foco livre</string>
-    <string name="focus_section">FOCO</string>
-    <string name="break_section">PAUSA</string>
+    <string name="focus_section">Foco</string>
+    <string name="break_section">Pausa</string>
     <string name="focus_stop">parar</string>
     <string name="focus_break_of">Pausa de %1$d min</string>
     <string name="focus_done">Sessão concluída ✓  %1$s</string>
@@ -99,10 +99,10 @@
     <string name="heat_legend">últimas %1$d semanas · roxo = feito</string>
 
     <string name="drawer_hint">buscar app…</string>
-    <string name="drawer_folders">PASTAS</string>
+    <string name="drawer_folders">Pastas</string>
     <string name="drawer_none">nenhum app encontrado · digite ? para ver os comandos</string>
-    <string name="drawer_command">COMANDO</string>
-    <string name="drawer_commands">COMANDOS</string>
+    <string name="drawer_command">Comando</string>
+    <string name="drawer_commands">Comandos</string>
     <string name="app_move">Mover para pasta…</string>
     <string name="app_new_folder">Nova pasta com este app</string>
     <string name="app_out_folder">Tirar da pasta</string>
@@ -149,8 +149,8 @@
     <string name="corner_bottom_start">Rodapé · esquerda</string>
     <string name="corner_bottom_end">Rodapé · direita</string>
 
-    <string name="cal_month">MÊS</string>
-    <string name="cal_week">SEMANA</string>
+    <string name="cal_month">Mês</string>
+    <string name="cal_week">Semana</string>
     <string name="cal_today">hoje</string>
     <string name="cal_new_event">evento</string>
     <string name="cal_no_events">Nenhum evento.</string>
@@ -182,7 +182,7 @@
     <string name="sc_media_controls">⏯ Controles de mídia</string>
     <string name="sc_icon_logo">Ícone: logo do app</string>
     <string name="settings_title">Configurações</string>
-    <string name="settings_colors">CORES</string>
+    <string name="settings_colors">Cores</string>
     <string name="settings_colors_night">Editando o tema escuro (mude o celular para o modo claro para editar o claro).</string>
     <string name="settings_colors_day">Editando o tema claro (mude o celular para o modo escuro para editar o escuro).</string>
     <string name="color_bg">Fundo</string>
@@ -196,15 +196,15 @@
     <string name="color_accent_soft">Fundo do destaque</string>
     <string name="color_on_accent">Texto sobre o destaque</string>
     <string name="color_green">Verde (meta batida, bateria)</string>
-    <string name="color_amber">Âmbar (streak, avisos)</string>
+    <string name="color_amber">Laranja (ações, sequências)</string>
     <string name="color_red">Vermelho (alertas)</string>
     <string name="colors_reset_all">Voltar todas as cores ao padrão</string>
     <string name="colors_reset_confirm">Voltar às cores padrão deste tema?</string>
     <string name="color_default">Padrão</string>
     <string name="color_invalid">Use #RRGGBB, ex.: #6340DA</string>
-    <string name="settings_drawer">LISTA DE APPS</string>
+    <string name="settings_drawer">Aparência</string>
     <string name="settings_drawer_icons">Mostrar ícones dos apps na lista</string>
-    <string name="settings_hidden">APPS OCULTOS</string>
+    <string name="settings_hidden">Apps ocultos</string>
     <string name="settings_hidden_note">Apps ocultos nunca aparecem na lista. Segure Vol↑ na lista de apps para vê-los.</string>
     <string name="pw_title">Apps ocultos</string>
     <string name="pw_enter">Senha</string>
@@ -226,7 +226,7 @@
     <string name="pw_skip">Pular</string>
     <string name="pw_no_question">Nenhuma pergunta de recuperação foi definida.</string>
     <string name="pw_answer_wrong">Resposta errada</string>
-    <string name="drawer_hidden_section">APPS OCULTOS · segure Vol↑ para esconder</string>
+    <string name="drawer_hidden_section">Apps ocultos · segure Vol↑ para esconder</string>
     <string name="hidden_hint">Ocultado. Segure Vol↑ na lista de apps para ver os ocultos.</string>
     <string name="hidden_none">Nenhum app oculto.</string>
     <string name="settings_data">Dados</string>
@@ -237,4 +237,8 @@
     <string name="data_import_confirm">Substituir todos os dados atuais pelos do arquivo? O launcher vai reiniciar.</string>
     <string name="data_bad_file">Este arquivo não é um backup do To!Do</string>
     <string name="data_failed">Algo deu errado</string>
+    <string name="greet_night">boa madrugada</string>
+    <string name="settings_progress">Mostrar progresso do dia, mês e ano</string>
+    <string name="cal_upcoming">Próximos</string>
+    <string name="settings_classic_header">Relógio grande com folhinha do dia (visual clássico)</string>
 </resources>

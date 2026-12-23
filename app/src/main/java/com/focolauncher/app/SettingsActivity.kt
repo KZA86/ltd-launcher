@@ -73,6 +73,18 @@ class SettingsActivity : Activity() {
                 isChecked = Prefs.drawerIcons(this@SettingsActivity)
                 setOnCheckedChangeListener { _, on -> Prefs.setDrawerIcons(this@SettingsActivity, on) }
             }, lp(MATCH, WRAP))
+            addView(Switch(this@SettingsActivity).apply {
+                text = getString(R.string.settings_progress)
+                setTextColor(Palette.TEXT)
+                isChecked = Prefs.showProgress(this@SettingsActivity)
+                setOnCheckedChangeListener { _, on -> Prefs.setShowProgress(this@SettingsActivity, on) }
+            }, lp(MATCH, WRAP).apply { topMargin = dp(12) })
+            addView(Switch(this@SettingsActivity).apply {
+                text = getString(R.string.settings_classic_header)
+                setTextColor(Palette.TEXT)
+                isChecked = Prefs.classicHeader(this@SettingsActivity)
+                setOnCheckedChangeListener { _, on -> Prefs.setClassicHeader(this@SettingsActivity, on) }
+            }, lp(MATCH, WRAP).apply { topMargin = dp(12) })
         }, lp(MATCH, WRAP))
 
         // ---------- apps ocultos ----------

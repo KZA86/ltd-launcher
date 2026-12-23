@@ -20,8 +20,8 @@ android {
         applicationId = "com.focolauncher.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.9"
+        versionCode = 2
+        versionName = "0.9.1"
     }
 
     signingConfigs {
@@ -34,6 +34,8 @@ android {
     }
 
     buildTypes {
+        // A versão de desenvolvimento instala ao lado da assinada, sem tocar nos dados dela.
+        debug { applicationIdSuffix = ".dev" }
         release {
             isMinifyEnabled = true
             isShrinkResources = true

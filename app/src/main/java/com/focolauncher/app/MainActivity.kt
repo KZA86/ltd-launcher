@@ -43,6 +43,7 @@ import java.util.concurrent.Executors
 import com.focolauncher.app.ui.Fonts
 import com.focolauncher.app.ui.MATCH
 import com.focolauncher.app.ui.Palette
+import com.focolauncher.app.ui.Prefs
 import com.focolauncher.app.ui.WRAP
 import com.focolauncher.app.ui.cardBackground
 import com.focolauncher.app.ui.cardGradient
@@ -72,6 +73,7 @@ class MainActivity : Activity() {
     // ---------- Views / dados ----------
     private lateinit var repo: AppRepository
     private lateinit var header: HeaderView
+    private var headerClassic = false
     private lateinit var home: LinearLayout
     private lateinit var homeScroll: ScrollView
     private lateinit var todayView: TodayView
@@ -137,8 +139,10 @@ class MainActivity : Activity() {
     override fun onResume() {
         super.onResume()
         if (Palette.revision(this) != colorRevision) { recreate(); return } // cores mudaram nas Configurações
+        if (Prefs.classicHeader(this) != headerClassic) { recreate(); return } // estilo do cabeçalho mudou
         drawer.refresh() // ex.: ícones na lista ligados/desligados
         shortcuts.refresh()
+        progress.visibility = if (Prefs.showProgress(this)) View.VISIBLE else View.GONE
         header.start()
         reloadTasks()
         status.start()
@@ -549,7 +553,8 @@ class MainActivity : Activity() {
 
     private fun buildUi() {
         // ---- Home ----
-        header = HeaderView(this)
+        headerClassic = Prefs.classicHeader(this)
+        header = HeaderView(this, headerClassic)
         header.onDateClick = { openCalendar() }
         header.onSettingsClick = { startActivity(Intent(this, SettingsActivity::class.java)) }
         calendar = CalendarView(
@@ -562,7 +567,7 @@ class MainActivity : Activity() {
         content.addView(header, lp(MATCH, WRAP))
 
         progress = ProgressRow(this)
-        content.addView(progress, lp(MATCH, WRAP).apply { topMargin = dp(18) })
+        content.addView(progress, lp(MATCH, WRAP).apply { topMargin = dp(14) })
         focusCard = FocusCard(
             this,
             onStart = { id, title, min, phase -> startFocus(id, title, min, phase) },

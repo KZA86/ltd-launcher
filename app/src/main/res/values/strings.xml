@@ -16,16 +16,16 @@
     <string name="greet_morning">good morning</string>
     <string name="greet_afternoon">good afternoon</string>
     <string name="greet_evening">good evening</string>
-    <string name="sec_priorities">PRIORITIES</string>
-    <string name="sec_reviews">REVIEWS</string>
-    <string name="sec_today">TODAY</string>
-    <string name="sec_daily">DAILY GOALS</string>
-    <string name="sec_monthly">MONTHLY GOALS</string>
+    <string name="sec_priorities">Priorities</string>
+    <string name="sec_reviews">Reviews</string>
+    <string name="sec_today">Today</string>
+    <string name="sec_daily">Daily goals</string>
+    <string name="sec_monthly">Monthly goals</string>
     <string name="empty_title">Nothing here yet.</string>
     <string name="empty_hint">Tap + to add a task or goal.</string>
     <string name="add">add</string>
-    <string name="vol_on">◉ VOL  ↓↑ move · hold ↓ check</string>
-    <string name="vol_off">○ VOL</string>
+    <string name="vol_on">◉ volume  ↓↑ move · hold ↓ check</string>
+    <string name="vol_off">○ volume</string>
     <string name="tag_study">study</string>
     <string name="tag_focus_today">⏱ %1$d min today</string>
     <string name="tag_reviews_on_done">↻ %1$d reviews when done</string>
@@ -39,9 +39,9 @@
         <item quantity="one">%1$d day late</item>
         <item quantity="other">%1$d days late</item>
     </plurals>
-    <string name="progress_day">DAY</string>
-    <string name="progress_month">MONTH</string>
-    <string name="progress_year">YEAR</string>
+    <string name="progress_day">Day</string>
+    <string name="progress_month">Month</string>
+    <string name="progress_year">Year</string>
 
     <!-- menu da tarefa -->
     <string name="menu_pin">★ Pin as priority</string>
@@ -83,8 +83,8 @@
 
     <!-- timer de foco -->
     <string name="focus_free">Free focus</string>
-    <string name="focus_section">FOCUS</string>
-    <string name="break_section">BREAK</string>
+    <string name="focus_section">Focus</string>
+    <string name="break_section">Break</string>
     <string name="focus_stop">stop</string>
     <string name="focus_break_of">%1$d min break</string>
     <string name="focus_done">Session done ✓  %1$s</string>
@@ -109,10 +109,10 @@
 
     <!-- lista de apps -->
     <string name="drawer_hint">search apps…</string>
-    <string name="drawer_folders">FOLDERS</string>
+    <string name="drawer_folders">Folders</string>
     <string name="drawer_none">no app found · type ? to see the commands</string>
-    <string name="drawer_command">COMMAND</string>
-    <string name="drawer_commands">COMMANDS</string>
+    <string name="drawer_command">Command</string>
+    <string name="drawer_commands">Commands</string>
     <string name="app_move">Move to folder…</string>
     <string name="app_new_folder">New folder with this app</string>
     <string name="app_out_folder">Remove from folder</string>
@@ -162,8 +162,8 @@
     <string name="corner_bottom_end">Bottom · right</string>
 
     <!-- calendário -->
-    <string name="cal_month">MONTH</string>
-    <string name="cal_week">WEEK</string>
+    <string name="cal_month">Month</string>
+    <string name="cal_week">Week</string>
     <string name="cal_today">today</string>
     <string name="cal_new_event">event</string>
     <string name="cal_no_events">No events.</string>
@@ -196,7 +196,7 @@
     <string name="sc_media_controls">⏯ Media controls</string>
     <string name="sc_icon_logo">Icon: app logo</string>
     <string name="settings_title">Settings</string>
-    <string name="settings_colors">COLORS</string>
+    <string name="settings_colors">Colors</string>
     <string name="settings_colors_night">Editing the dark theme (switch the phone to light mode to edit the light one).</string>
     <string name="settings_colors_day">Editing the light theme (switch the phone to dark mode to edit the dark one).</string>
     <string name="color_bg">Background</string>
@@ -210,15 +210,15 @@
     <string name="color_accent_soft">Accent background</string>
     <string name="color_on_accent">Text on accent</string>
     <string name="color_green">Green (goal reached, battery)</string>
-    <string name="color_amber">Amber (streak, warnings)</string>
+    <string name="color_amber">Orange (actions, streaks)</string>
     <string name="color_red">Red (alerts)</string>
     <string name="colors_reset_all">Reset all colors</string>
     <string name="colors_reset_confirm">Go back to the default colors for this theme?</string>
     <string name="color_default">Default</string>
     <string name="color_invalid">Use #RRGGBB, e.g. #6340DA</string>
-    <string name="settings_drawer">APP LIST</string>
+    <string name="settings_drawer">Appearance</string>
     <string name="settings_drawer_icons">Show app icons in the list</string>
-    <string name="settings_hidden">HIDDEN APPS</string>
+    <string name="settings_hidden">Hidden apps</string>
     <string name="settings_hidden_note">Hidden apps never show in the list. Hold Vol↑ in the app list to see them.</string>
     <string name="pw_title">Hidden apps</string>
     <string name="pw_enter">Password</string>
@@ -240,7 +240,7 @@
     <string name="pw_skip">Skip</string>
     <string name="pw_no_question">No recovery question was set.</string>
     <string name="pw_answer_wrong">Wrong answer</string>
-    <string name="drawer_hidden_section">HIDDEN APPS · hold Vol↑ to hide</string>
+    <string name="drawer_hidden_section">Hidden apps · hold Vol↑ to hide</string>
     <string name="hidden_hint">Hidden. Hold Vol↑ in the app list to see hidden apps.</string>
     <string name="hidden_none">No hidden apps.</string>
     <string name="settings_data">Data</string>
@@ -251,4 +251,8 @@
     <string name="data_import_confirm">Replace all current data with the file\'s? The launcher will restart.</string>
     <string name="data_bad_file">This file is not a To!Do backup</string>
     <string name="data_failed">Something went wrong</string>
+    <string name="greet_night">up late</string>
+    <string name="settings_progress">Show day, month and year progress</string>
+    <string name="cal_upcoming">Coming up</string>
+    <string name="settings_classic_header">Big clock with calendar tile (classic layout)</string>
 </resources>

@@ -90,11 +90,11 @@ class CalendarView(
         tabs.addView(monthTab)
         tabs.addView(weekTab, lp(WRAP, WRAP).apply { marginStart = context.dp(8) })
         tabs.addView(View(context), lp(0, 1, 1f))
-        tabs.addView(context.label(context.getString(R.string.cal_today), 13f, Palette.ACCENT, Fonts.mono).apply {
+        tabs.addView(context.label(context.getString(R.string.cal_today), 13f, Palette.ACCENT, Fonts.medium).apply {
             setPadding(context.dp(10), context.dp(8), context.dp(10), context.dp(8))
             setOnClickListener { selected = LocalDate.now(); anchor = selected; reload() }
         })
-        tabs.addView(context.label(context.getString(R.string.cal_new_event), 13f, Palette.ACCENT, Fonts.mono).apply {
+        tabs.addView(context.label(context.getString(R.string.cal_new_event), 13f, Palette.ACCENT, Fonts.medium).apply {
             gravity = Gravity.CENTER_VERTICAL
             setCompoundDrawablesRelative(context.tinted(R.drawable.ic_add, Palette.ACCENT, 14), null, null, null)
             compoundDrawablePadding = context.dp(4)
@@ -200,11 +200,11 @@ class CalendarView(
 
     private fun renderHeader() {
         title.text = when (mode) {
-            Mode.MONTH -> SimpleDateFormat("MMMM yyyy", ptBr).format(toDate(anchor.withDayOfMonth(1))).uppercase(ptBr)
+            Mode.MONTH -> SimpleDateFormat("MMMM yyyy", ptBr).format(toDate(anchor.withDayOfMonth(1))).cap()
             Mode.WEEK -> {
                 val (from, to) = range()
                 val f = SimpleDateFormat("d MMM", ptBr)
-                "${f.format(toDate(from))} – ${f.format(toDate(to.minusDays(1)))}".uppercase(ptBr)
+                "${f.format(toDate(from))} – ${f.format(toDate(to.minusDays(1)))}"
             }
         }
         styleTab(monthTab, mode == Mode.MONTH)
@@ -214,7 +214,7 @@ class CalendarView(
     private fun renderNoPermission() {
         body.removeAllViews()
         body.addView(context.label(context.getString(R.string.cal_permission_text), 15f, Palette.MUTED))
-        body.addView(context.label(context.getString(R.string.cal_permission_button), 15f, Palette.ACCENT, Fonts.mono).apply {
+        body.addView(context.label(context.getString(R.string.cal_permission_button), 15f, Palette.ACCENT, Fonts.medium).apply {
             setPadding(0, context.dp(16), 0, context.dp(16))
             setOnClickListener { onRequestPermission() }
         })
@@ -231,7 +231,7 @@ class CalendarView(
         // cabeçalho D S T Q Q S S
         val head = LinearLayout(context).apply { orientation = HORIZONTAL }
         com.focolauncher.app.home.HeatmapDialog.weekInitials().forEach {
-            head.addView(context.label(it, 11f, Palette.MUTED, Fonts.mono).apply { gravity = Gravity.CENTER }, lp(0, WRAP, 1f))
+            head.addView(context.label(it, 12f, Palette.MUTED).apply { gravity = Gravity.CENTER }, lp(0, WRAP, 1f))
         }
         body.addView(head, lp(MATCH, WRAP).apply { bottomMargin = context.dp(6) })
 
@@ -248,6 +248,20 @@ class CalendarView(
             topMargin = context.dp(18); bottomMargin = context.dp(8)
         })
         body.addView(eventList(byDay[selected].orEmpty(), emptyText = context.getString(R.string.cal_no_events)), lp(MATCH, WRAP))
+
+        // dia sem eventos: mostra os próximos dias que têm (dentro do que já foi carregado), até 3
+        if (byDay[selected].isNullOrEmpty()) {
+            val next = byDay.keys.filter { it.isAfter(selected) }.sorted().take(3)
+            if (next.isNotEmpty()) body.addView(context.sectionLabel(context.getString(R.string.cal_upcoming)).apply {
+                setTextColor(Palette.ACCENT)
+            }, lp(MATCH, WRAP).apply { topMargin = context.dp(22); bottomMargin = context.dp(4) })
+            next.forEach { d ->
+                body.addView(context.label(dayTitle(d), 13f, Palette.MUTED), lp(MATCH, WRAP).apply {
+                    topMargin = context.dp(10); bottomMargin = context.dp(6)
+                })
+                body.addView(eventList(byDay[d].orEmpty(), emptyText = ""), lp(MATCH, WRAP))
+            }
+        }
     }
 
     private fun renderWeek() {
@@ -302,7 +316,7 @@ class CalendarView(
     private fun eventList(events: List<CalendarSource.Event>, emptyText: String): View {
         val box = LinearLayout(context).apply { orientation = VERTICAL }
         if (events.isEmpty()) {
-            box.addView(context.label(emptyText, 14f, Palette.DIM, Fonts.mono).apply { setPadding(context.dp(4), 0, 0, 0) })
+            box.addView(context.label(emptyText, 14f, Palette.MUTED).apply { setPadding(context.dp(4), 0, 0, 0) })
             return box
         }
         val hour = SimpleDateFormat("HH:mm", ptBr)
@@ -314,7 +328,7 @@ class CalendarView(
                 setPadding(context.dp(12), context.dp(10), context.dp(12), context.dp(10))
                 setOnClickListener { CalendarSource.open(context, e) }
             }
-            row.addView(context.label(if (e.allDay) context.getString(R.string.cal_all_day) else hour.format(Date(e.begin)), 13f, Palette.ACCENT, Fonts.mono),
+            row.addView(context.label(if (e.allDay) context.getString(R.string.cal_all_day) else hour.format(Date(e.begin)), 13f, Palette.ACCENT, Fonts.medium),
                 lp(context.dp(72), WRAP))
             row.addView(context.label(e.title, 15f, Palette.TEXT).apply { maxLines = 2 }, lp(0, WRAP, 1f))
             box.addView(row, lp(MATCH, WRAP).apply { bottomMargin = context.dp(6) })
@@ -334,7 +348,8 @@ class CalendarView(
     }
 
     // ---------- auxiliares ----------
-    private fun dayTitle(d: LocalDate) = SimpleDateFormat(android.text.format.DateFormat.getBestDateTimePattern(ptBr, "EEEEdMMMM"), ptBr).format(toDate(d)).uppercase(ptBr)
+    private fun dayTitle(d: LocalDate) = SimpleDateFormat(android.text.format.DateFormat.getBestDateTimePattern(ptBr, "EEEEdMMMM"), ptBr).format(toDate(d)).cap()
+    private fun String.cap() = replaceFirstChar { it.titlecase(ptBr) }
     private fun toDate(d: LocalDate) = Date.from(d.atStartOfDay(zone).toInstant())
 
     private fun arrow(icon: Int, onClick: () -> Unit) = context.iconView(icon, Palette.ACCENT, 24).apply {
@@ -342,7 +357,7 @@ class CalendarView(
         setOnClickListener { onClick() }
     }
 
-    private fun tab(t: String, onClick: () -> Unit) = context.label(t, 12f, Palette.MUTED, Fonts.mono).apply {
+    private fun tab(t: String, onClick: () -> Unit) = context.label(t, 13f, Palette.MUTED, Fonts.medium).apply {
         setPadding(context.dp(12), context.dp(6), context.dp(12), context.dp(6))
         setOnClickListener { onClick() }
     }

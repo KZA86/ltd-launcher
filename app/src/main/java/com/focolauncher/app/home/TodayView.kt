@@ -81,20 +81,22 @@ class TodayView(
             val group = items.withIndex().filter { match(it.value) }
             if (group.isEmpty()) continue
             addView(context.sectionLabel(context.getString(title)), lp(MATCH, WRAP).apply {
-                topMargin = if (first) 0 else context.dp(22); bottomMargin = context.dp(8)
+                topMargin = if (first) 0 else context.dp(24); bottomMargin = context.dp(4); marginStart = context.dp(4)
             })
             first = false
-            val box = context.card().apply {
+            // só as prioridades ganham cartão; o resto fica solto, separado pelo espaço
+            val box = if (title == R.string.sec_priorities) context.card().apply {
                 setPadding(context.dp(6), context.dp(4), context.dp(6), context.dp(4))
-                if (title == R.string.sec_priorities) background = context.cardGradient(stroke = Palette.ACCENT)
-            }
+                background = context.cardGradient(stroke = Palette.ACCENT)
+            } else LinearLayout(context).apply { orientation = VERTICAL; setPadding(context.dp(6), 0, context.dp(6), 0) }
             group.forEach { (i, s) -> box.addView(row(s, navMode && i == cursor), lp(MATCH, WRAP)) }
             addView(box, lp(MATCH, WRAP))
         }
 
         if (items.isEmpty()) {
             addView(context.sectionLabel(context.getString(R.string.sec_today)), lp(MATCH, WRAP).apply { bottomMargin = context.dp(8) })
-            addView(context.card().apply {
+            addView(LinearLayout(context).apply {
+                orientation = VERTICAL
                 gravity = Gravity.CENTER_HORIZONTAL
                 setPadding(context.dp(20), context.dp(22), context.dp(20), context.dp(22))
                 // o relógio do logo, discreto, como ilustração
@@ -107,7 +109,7 @@ class TodayView(
                 }, lp(context.dp(88), context.dp(88)))
                 addView(context.label(context.getString(R.string.empty_title), 16f, Palette.TEXT, Fonts.medium).apply { gravity = Gravity.CENTER },
                     lp(MATCH, WRAP).apply { topMargin = context.dp(14) })
-                addView(context.label(context.getString(R.string.empty_hint), 13f, Palette.MUTED, Fonts.mono).apply { gravity = Gravity.CENTER },
+                addView(context.label(context.getString(R.string.empty_hint), 13f, Palette.MUTED).apply { gravity = Gravity.CENTER },
                     lp(MATCH, WRAP).apply { topMargin = context.dp(6) })
             }, lp(MATCH, WRAP))
         }
@@ -130,7 +132,7 @@ class TodayView(
         footer.addView(
             context.label(
                 context.getString(if (navMode) R.string.vol_on else R.string.vol_off),
-                11f, if (navMode) Palette.ACCENT else Palette.DIM, Fonts.mono
+                12f, if (navMode) Palette.ACCENT else Palette.MUTED
             )
         )
         addView(footer, lp(MATCH, WRAP))
@@ -185,9 +187,9 @@ class TodayView(
             Kind.ONCE -> Unit
         }
         // tarefa de estudo: botão ▶ para iniciar uma sessão de foco (opcional)
-        if (s.task.study) line.addView(ctx.iconView(R.drawable.ic_play, Palette.ACCENT, 14).apply {
+        if (s.task.study) line.addView(ctx.iconView(R.drawable.ic_play, Palette.AMBER, 14).apply {
             contentDescription = ctx.getString(R.string.menu_focus, com.focolauncher.app.focus.FocusTimer.FOCUS_MIN)
-            background = ctx.cardBackground(stroke = Palette.ACCENT, fill = Palette.ACCENT_SOFT, radiusDp = 16)
+            background = ctx.cardBackground(stroke = Palette.AMBER, fill = 0, radiusDp = 16)
             setOnClickListener { onFocus(s) }
         }, lp(ctx.dp(32), ctx.dp(32)).apply { marginStart = ctx.dp(10) })
         outer.addView(line, lp(MATCH, WRAP))
@@ -201,21 +203,22 @@ class TodayView(
             }
             if (s.reviewInfo == null && s.task.review.isNotEmpty() && !s.checkedToday) add(ctx.getString(R.string.tag_reviews_on_done, s.task.review.size))
         }
+        val late = (s.reviewInfo?.overdueDays ?: 0) > 0
         if (tags.isNotEmpty()) outer.addView(
-            ctx.label(tags.joinToString("  ·  "), 11f, Palette.DIM, Fonts.mono),
+            ctx.label(tags.joinToString("  ·  "), 12f, if (late) Palette.AMBER else Palette.MUTED),
             lp(MATCH, WRAP).apply { marginStart = ctx.dp(32); topMargin = ctx.dp(3) }
         )
 
         if (s.task.kind == Kind.MONTHLY && s.checkedUntil != null) {
             val hhmm = java.text.SimpleDateFormat("HH:mm", java.util.Locale.getDefault()).format(java.util.Date(s.checkedUntil))
             outer.addView(
-                ctx.label(ctx.getString(R.string.tag_checked_until, hhmm), 11f, Palette.DIM, Fonts.mono),
-                lp(MATCH, WRAP).apply { marginStart = ctx.dp(28); topMargin = ctx.dp(3) }
+                ctx.label(ctx.getString(R.string.tag_checked_until, hhmm), 12f, Palette.MUTED),
+                lp(MATCH, WRAP).apply { marginStart = ctx.dp(32); topMargin = ctx.dp(3) }
             )
         }
         if (s.task.kind == Kind.MONTHLY && s.task.target > 0) {
             outer.addView(progressBar(s.monthCount, s.task.target), lp(MATCH, ctx.dp(4)).apply {
-                marginStart = ctx.dp(28); topMargin = ctx.dp(8)
+                marginStart = ctx.dp(32); topMargin = ctx.dp(8)
             })
         }
         return outer

@@ -4,7 +4,6 @@ import com.focolauncher.app.R
 import android.content.Context
 import android.view.View
 import android.widget.LinearLayout
-import com.focolauncher.app.ui.Fonts
 import com.focolauncher.app.ui.MATCH
 import com.focolauncher.app.ui.Palette
 import com.focolauncher.app.ui.WRAP
@@ -33,14 +32,14 @@ class ProgressRow(context: Context) : LinearLayout(context) {
             }
             track.addView(b.fill, lp(0, MATCH, 0f))
             track.addView(b.rest, lp(0, MATCH, 1f))
-            col.addView(track, lp(MATCH, context.dp(3)).apply { topMargin = context.dp(5) })
+            col.addView(track, lp(MATCH, context.dp(2)).apply { topMargin = context.dp(4) })
             addView(col, lp(0, WRAP, 1f).apply { if (i > 0) marginStart = context.dp(14) })
         }
         update()
     }
 
     private fun make(name: String) = Bar(
-        context.label(name, 10f, Palette.MUTED, Fonts.mono).apply { letterSpacing = 0.1f },
+        context.label(name, 11f, Palette.MUTED),
         View(context).apply { background = context.cardBackground(stroke = Palette.ACCENT, fill = Palette.ACCENT, radiusDp = 2) },
         View(context),
     )

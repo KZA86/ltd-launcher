@@ -142,7 +142,8 @@ class ShortcutBar(context: Context, private val repo: AppRepository) : LinearLay
 
     /** Mostra o logo do app ou o emoji (escolha do usuário); sem emoji, a inicial do nome. */
     private fun showIcon(view: Slot, key: String, app: AppEntry, defaultEmoji: String?, defaultColor: Int?) {
-        if (prefs.getString("${key}_icon", "") == "logo") {
+        val mode = prefs.getString("${key}_icon", null)
+        if (mode == "logo" || (mode == null && !prefs.contains("${key}_emoji"))) {
             val d = repo.icon(app)
             if (d != null) { view.setImage(d, app.label); return }
         }

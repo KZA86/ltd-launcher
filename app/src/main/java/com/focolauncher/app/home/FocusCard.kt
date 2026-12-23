@@ -46,7 +46,7 @@ class FocusCard(
         val box = context.card()
         if (session != null) running(box, session) else done(box, finished!!)
         if (minutesToday > 0) box.addView(
-            context.label(context.getString(R.string.focus_today_total, minutesToday), 11f, Palette.MUTED, Fonts.mono),
+            context.label(context.getString(R.string.focus_today_total, minutesToday), 12f, Palette.MUTED),
             lp(MATCH, WRAP).apply { topMargin = context.dp(10) }
         )
         addView(box, lp(MATCH, WRAP))

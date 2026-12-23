@@ -6,7 +6,7 @@
 ![Kotlin](https://img.shields.io/badge/Kotlin-Views-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)
 ![APK](https://img.shields.io/badge/APK-~100_KB-6340DA?style=for-the-badge)
 ![Dependencies](https://img.shields.io/badge/dependencies-zero-F87C45?style=for-the-badge)
-![Version](https://img.shields.io/badge/version-0.9-444365?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-0.9.1-444365?style=for-the-badge)
 
 **A home screen that is a to-do list.**
 *Daily goals with streaks, monthly goals, a focus timer, spaced-repetition reviews and a calendar — in a tiny launcher you can drive with the volume keys.*
@@ -44,17 +44,17 @@ The interface follows the system language — English by default, Portuguese on 
 ```
 ┌─────────────────────────────────────────────────┐
 │ ROM 26.7/64G  RAM 2.1/3.6G             ⚡BAT 82% │  ← each item can move to any corner
-│ 10:24                              ┌──────────┐ │
-│ good morning                       │ MONDAY   │ │  ← date tile: tap to open the calendar
-│                                    │    23    │ │
-│ DAY 43%    MONTH 76%    YEAR 89%   │ NOV 2026 │ │
-│                                    └──────────┘ │
-│ ● FOCUS         Calculus ch. 3    24:52  ■ stop │  ← focus timer (optional)
-│ ● PRIORITIES    ☐ Finish the report             │
-│ ● REVIEWS       ☐ ↻ Biology · review · 7 days   │
-│ ● TODAY         ☐ Buy coffee                    │
-│ ● DAILY GOALS   ☑ Read 30 min             🔥 12 │
-│ ● MONTHLY GOALS ☑ Workouts                 7/10 │
+│ 14:38  Wed, Dec 23                           ⚙  │  ← tap the date for the calendar
+│        good afternoon                           │
+│ Day 61% ───  Month 72% ───  Year 97% ───        │  ← optional
+│                                                 │
+│ Focus          Calculus ch. 3    24:52   ■ stop │  ← focus timer (optional)
+│ Priorities   ┌ ☐ Finish the report            ┐ │
+│              └ ☐ Call the dentist             ┘ │
+│ Reviews        ☐ ↻ Biology · review · 7 days    │
+│ Today          ☐ Buy coffee                     │
+│ Daily goals    ☑ Read 30 min              🔥 12 │
+│ Monthly goals  ☑ Workouts                  7/10 │
 │                                                 │
 │ [ > search… ]  [♫] [🐉] [📖] [＋]                │  ← search/commands + 4 shortcuts
 └─────────────────────────────────────────────────┘
@@ -77,9 +77,9 @@ The interface follows the system language — English by default, Portuguese on 
 - **📅 Calendar** — month and week views with the phone's Google Calendar events (no login, no internet). Tap to open the event in Google Calendar; "+ event" creates one on the selected day.
 - **🔎 App search** by name (accent-insensitive, matches inside names, most-used first).
 - **📁 App drawer** — alphabetical with a letter index, **folders** you create and hidden apps.
-- **🎵 4 shortcuts** with custom emoji (long-press Spotify for ⏮ ⏯ ⏭).
+- **🎵 4 shortcuts** showing each app's logo or an emoji you pick (long-press Spotify for ⏮ ⏯ ⏭).
 - **💾 Storage, RAM and battery** on the screen edges — each in any corner; when together, always in the order ROM · RAM · BAT.
-- **🌗 Light/dark theme** that follows the system, with purple accents.
+- **🌗 Light/dark theme** that follows the system, in the logo's colors (purple, orange for actions, cream in light mode). Prefer the big clock with a date tile? Turn on the classic layout in Settings.
 - **🏠 Asks to become the default launcher** when opened, if it isn't yet.
 - **🎨 Custom colors** — Settings lists every part of the palette (background, cards, text, accent…) with its HEX code; change any of them, separately for light and dark mode.
 - **🙈 Hidden apps with a password** — hidden apps never appear in the list; hold Vol↑ in the app drawer to reveal them. Optional password with a recovery question (stored only as a salted SHA-256 hash).

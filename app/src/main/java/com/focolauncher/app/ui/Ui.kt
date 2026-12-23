@@ -10,7 +10,8 @@ import android.widget.LinearLayout
 import android.widget.TextView
 
 /**
- * Paleta do Foco. Segue o modo do sistema (claro/escuro); destaque em roxo.
+ * Paleta do To!Do. Segue o modo do sistema (claro/escuro). Cores da marca (logo):
+ * roxo #6340DA (destaque), laranja #F87C45 (ação: foco, streak, atrasos), creme #EBDFD3 (fundo claro).
  * Os valores são definidos por [Palette.apply] antes de montar a tela.
  */
 object Palette {
@@ -39,15 +40,15 @@ object Palette {
         if (night) {
             BG = 0xFF000000.toInt(); CARD = 0xFF0D0A14.toInt(); CARD_2 = 0xFF151022.toInt()
             BORDER = 0xFF2A2338.toInt(); TEXT = 0xFFEDE9F5.toInt(); MUTED = 0xFF8F889E.toInt()
-            DIM = 0xFF4B4559.toInt(); ACCENT = 0xFFB388FF.toInt(); ACCENT_SOFT = 0xFF231838.toInt()
+            DIM = 0xFF5A5468.toInt(); ACCENT = 0xFF9475F2.toInt(); ACCENT_SOFT = 0xFF1E1638.toInt() // roxo da marca clareado p/ contraste no preto
             ON_ACCENT = 0xFF12091F.toInt(); SELECT = 0xFF1C1430.toInt()
-            GREEN = 0xFF81C784.toInt(); AMBER = 0xFFFFB74D.toInt(); RED = 0xFFEF5350.toInt()
+            GREEN = 0xFF81C784.toInt(); AMBER = 0xFFF87C45.toInt(); RED = 0xFFEF5350.toInt()
         } else {
-            BG = 0xFFF6F4FA.toInt(); CARD = 0xFFFFFFFF.toInt(); CARD_2 = 0xFFFBF9FF.toInt()
-            BORDER = 0xFFE4DEEF.toInt(); TEXT = 0xFF1C1726.toInt(); MUTED = 0xFF6D677C.toInt()
-            DIM = 0xFFB3ADC0.toInt(); ACCENT = 0xFF7C4DFF.toInt(); ACCENT_SOFT = 0xFFEDE5FF.toInt()
-            ON_ACCENT = 0xFFFFFFFF.toInt(); SELECT = 0xFFF1EAFF.toInt()
-            GREEN = 0xFF2E7D32.toInt(); AMBER = 0xFFC77700.toInt(); RED = 0xFFD32F2F.toInt()
+            BG = 0xFFF5EFE8.toInt(); CARD = 0xFFFFFFFF.toInt(); CARD_2 = 0xFFFFFDFA.toInt() // creme da marca, mais claro
+            BORDER = 0xFFE6DCD0.toInt(); TEXT = 0xFF1F1A17.toInt(); MUTED = 0xFF6E655D.toInt()
+            DIM = 0xFFA99F94.toInt(); ACCENT = 0xFF6340DA.toInt(); ACCENT_SOFT = 0xFFECE6FB.toInt()
+            ON_ACCENT = 0xFFFFFFFF.toInt(); SELECT = 0xFFF2EDFC.toInt()
+            GREEN = 0xFF2E7D32.toInt(); AMBER = 0xFFB24A17.toInt(); RED = 0xFFD32F2F.toInt()
         }
         // cores escolhidas pelo usuário (Configurações), separadas por modo claro/escuro
         val custom = colorPrefs(context)
@@ -99,6 +100,10 @@ object Prefs {
     private fun sp(c: Context) = c.getSharedPreferences("ui", Context.MODE_PRIVATE)
     fun drawerIcons(c: Context) = sp(c).getBoolean("drawer_icons", false)
     fun setDrawerIcons(c: Context, on: Boolean) = sp(c).edit().putBoolean("drawer_icons", on).apply()
+    fun classicHeader(c: Context) = sp(c).getBoolean("classic_header", false)
+    fun setClassicHeader(c: Context, on: Boolean) = sp(c).edit().putBoolean("classic_header", on).apply()
+    fun showProgress(c: Context) = sp(c).getBoolean("progress", true)
+    fun setShowProgress(c: Context, on: Boolean) = sp(c).edit().putBoolean("progress", on).apply()
 }
 
 object Fonts {
@@ -124,15 +129,8 @@ fun Context.label(
     includeFontPadding = false
 }
 
-/** Rótulo de seção: pontinho roxo + título espaçado. */
-fun Context.sectionLabel(text: String): TextView =
-    label("", 11f, Palette.MUTED, Fonts.mono).apply {
-        val sb = android.text.SpannableStringBuilder("● ")
-        sb.setSpan(android.text.style.ForegroundColorSpan(Palette.ACCENT), 0, 1, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-        sb.append(text)
-        this.text = sb
-        letterSpacing = 0.14f
-    }
+/** Título de seção: texto normal em peso médio, sem caixa alta nem enfeite. */
+fun Context.sectionLabel(text: String): TextView = label(text, 14f, Palette.MUTED, Fonts.medium)
 
 fun Context.cardBackground(stroke: Int = Palette.BORDER, fill: Int = Palette.CARD, radiusDp: Int = 14) =
     GradientDrawable().apply {
