@@ -9,6 +9,7 @@ import android.os.Bundle
 import android.os.Process
 import android.widget.Toast
 import com.focolauncher.app.data.Backup
+import com.focolauncher.app.home.StatusIndicators
 import java.time.LocalDate
 import android.text.Editable
 import android.text.InputType
@@ -85,12 +86,26 @@ class SettingsActivity : Activity() {
                 isChecked = Prefs.classicHeader(this@SettingsActivity)
                 setOnCheckedChangeListener { _, on -> Prefs.setClassicHeader(this@SettingsActivity, on) }
             }, lp(MATCH, WRAP).apply { topMargin = dp(12) })
+            // detalhes de borda: cada um pode ser ocultado
+            listOf("ROM" to R.string.settings_show_rom, "RAM" to R.string.settings_show_ram, "BAT" to R.string.settings_show_bat).forEach { (name, text) ->
+                addView(Switch(this@SettingsActivity).apply {
+                    this.text = getString(text)
+                    setTextColor(Palette.TEXT)
+                    isChecked = StatusIndicators.isShown(this@SettingsActivity, name)
+                    setOnCheckedChangeListener { _, on -> StatusIndicators.setShown(this@SettingsActivity, name, on) }
+                }, lp(MATCH, WRAP).apply { topMargin = dp(12) })
+            }
         }, lp(MATCH, WRAP))
 
         // ---------- apps ocultos ----------
         col.addView(sectionLabel(getString(R.string.settings_hidden)), lp(MATCH, WRAP).apply { topMargin = dp(26); bottomMargin = dp(4) })
         col.addView(label(getString(R.string.settings_hidden_note), 12f, Palette.MUTED, Fonts.mono), lp(MATCH, WRAP).apply { bottomMargin = dp(8) })
         val lock = card()
+        lock.addView(action(getString(R.string.hidden_show)) {
+            startActivity(Intent(this, MainActivity::class.java).putExtra(MainActivity.EXTRA_SHOW_HIDDEN, true)
+                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP))
+            finish()
+        })
         if (!HiddenLock.hasPassword(this)) {
             lock.addView(action(getString(R.string.pw_set)) { HiddenLock.setPassword(this) { recreate() } })
         } else {

@@ -255,4 +255,12 @@
     <string name="settings_progress">Show day, month and year progress</string>
     <string name="cal_upcoming">Coming up</string>
     <string name="settings_classic_header">Big clock with calendar tile (classic layout)</string>
+    <string name="undo_marked">✓ Checked</string>
+    <string name="undo">Undo</string>
+    <string name="confirm_delete_review">Delete the review “%1$s”?</string>
+    <string name="hidden_show">Show hidden apps</string>
+    <string name="st_hide">Hide</string>
+    <string name="settings_show_rom">Show storage (ROM)</string>
+    <string name="settings_show_ram">Show memory (RAM)</string>
+    <string name="settings_show_bat">Show battery (BAT)</string>
 </resources>

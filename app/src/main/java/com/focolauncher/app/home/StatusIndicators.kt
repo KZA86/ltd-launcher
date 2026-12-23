@@ -38,6 +38,14 @@ class StatusIndicators(
     private val bottomStart: LinearLayout, private val bottomEnd: LinearLayout,
     private val topRow: View, private val bottomRow: View,
 ) {
+    companion object {
+        private const val HIDE = 99
+        /** Mostrar ROM, RAM ou BAT (nome do item); todos aparecem por padrão. */
+        fun isShown(c: Context, name: String) = c.getSharedPreferences("status", Context.MODE_PRIVATE).getBoolean("show_$name", true)
+        fun setShown(c: Context, name: String, on: Boolean) =
+            c.getSharedPreferences("status", Context.MODE_PRIVATE).edit().putBoolean("show_$name", on).apply()
+    }
+
     enum class Corner(val label: Int) {
         TOP_START(R.string.corner_top_start), TOP_END(R.string.corner_top_end),
         BOTTOM_START(R.string.corner_bottom_start), BOTTOM_END(R.string.corner_bottom_end),
@@ -74,6 +82,7 @@ class StatusIndicators(
 
     // ---------- ciclo de vida ----------
     fun start() {
+        place() // a escolha de mostrar/ocultar pode ter mudado nas Configurações
         if (!registered) {
             registered = true
             context.registerReceiver(battery, IntentFilter(Intent.ACTION_BATTERY_CHANGED))?.let(::readBattery)
@@ -178,6 +187,7 @@ class StatusIndicators(
     private fun place() {
         listOf(topStart, topEnd, bottomStart, bottomEnd).forEach { it.removeAllViews() }
         for (item in Item.entries) { // a ordem do enum é a ordem na linha
+            if (!isShown(context, item.name)) continue
             val g = group(cornerOf(item))
             g.addView(views.getValue(item), lp(WRAP, WRAP).apply {
                 if (g.childCount > 0) marginStart = context.dp(12)
@@ -195,8 +205,10 @@ class StatusIndicators(
             Corner.entries.forEachIndexed { i, c ->
                 menu.add(0, i, i + 1, (if (c == current) "● " else "○ ") + context.getString(c.label))
             }
+            menu.add(0, HIDE, 10, context.getString(R.string.st_hide))
             setOnMenuItemClickListener { mi ->
-                if (mi.itemId >= 0) {
+                if (mi.itemId == HIDE) { setShown(context, item.name, false); place() }
+                else if (mi.itemId >= 0) {
                     prefs.edit().putInt("pos_${item.name}", mi.itemId).apply()
                     place()
                 }

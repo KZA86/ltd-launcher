@@ -76,6 +76,8 @@ class MainActivity : Activity() {
     private var headerClassic = false
     private lateinit var home: LinearLayout
     private lateinit var homeScroll: ScrollView
+    private lateinit var undoBar: LinearLayout
+    private lateinit var undoAction: android.widget.TextView
     private lateinit var todayView: TodayView
     private lateinit var focusCard: FocusCard
     private lateinit var progress: ProgressRow
@@ -84,7 +86,9 @@ class MainActivity : Activity() {
     private lateinit var status: StatusIndicators
     private lateinit var gestures: GestureDetector
 
-    private val drawerOpen get() = drawer.visibility == View.VISIBLE
+    // estado lógico (não a visibilidade): durante a animação de saída a lista já conta como fechada,
+    // senão um comando como "agenda" não consegue abrir o calendário logo em seguida
+    private var drawerOpen = false
     private lateinit var calendar: CalendarView
     private val calendarOpen get() = calendar.visibility == View.VISIBLE
     /** Algo cobrindo a home (gaveta ou calendário): volume volta ao normal. */
@@ -197,6 +201,8 @@ class MainActivity : Activity() {
         closeCalendar()
         setNavMode(false)
         homeScroll.smoothScrollTo(0, 0)
+        // Configurações → "Mostrar apps ocultos": abre a lista já com os ocultos (pede a senha, se houver)
+        if (intent.getBooleanExtra(EXTRA_SHOW_HIDDEN, false)) { openDrawer(false); drawer.toggleHidden() }
     }
 
     // =====================================================================
@@ -210,6 +216,7 @@ class MainActivity : Activity() {
         drawer.alpha = 0f
         drawer.translationY = dp(40).toFloat()
         drawer.visibility = View.VISIBLE
+        drawerOpen = true
         drawer.animate().alpha(1f).translationY(0f).setDuration(160).start()
         home.animate().alpha(0f).setDuration(120).withEndAction { home.visibility = View.INVISIBLE }.start()
         if (withKeyboard) drawer.post { drawer.showKeyboard() }
@@ -217,11 +224,12 @@ class MainActivity : Activity() {
 
     private fun closeDrawer() {
         if (!drawerOpen) return
+        drawerOpen = false
         drawer.hideKeyboard()
         home.visibility = View.VISIBLE
         home.animate().alpha(1f).setDuration(120).start()
         drawer.animate().alpha(0f).translationY(dp(40).toFloat()).setDuration(140)
-            .withEndAction { drawer.visibility = View.GONE }.start()
+            .withEndAction { if (!drawerOpen) drawer.visibility = View.GONE }.start()
     }
 
     // =====================================================================
@@ -263,14 +271,24 @@ class MainActivity : Activity() {
                 return false
             }
             if (abs(dy) < dp(80) || abs(dy) < abs(dx) * 1.5f || abs(vy) < 800) return false
-            if (!overlayOpen && dy < 0) { openDrawer(false); return true }
+            if (!overlayOpen && dy < 0) {
+                // no meio da lista o deslize é rolagem; a gaveta abre da barra de baixo ou com a lista no fim
+                val loc = IntArray(2).also { homeScroll.getLocationInWindow(it) }
+                val fromBelowList = start.y > loc[1] + homeScroll.height
+                if (!fromBelowList && listCouldScrollAtDown) return false
+                openDrawer(false); return true
+            }
             if (drawerOpen && dy > 0 && drawer.isAtTop()) { closeDrawer(); return true }
             if (calendarOpen && dy > 0 && calendar.isAtTop()) { closeCalendar(); return true }
             return false
         }
     }
 
+    // medido no toque inicial: no fim do gesto a própria rolagem já pode ter levado a lista ao fim
+    private var listCouldScrollAtDown = false
+
     override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
+        if (ev.actionMasked == MotionEvent.ACTION_DOWN) listCouldScrollAtDown = homeScroll.canScrollVertically(1)
         gestures.onTouchEvent(ev)
         return super.dispatchTouchEvent(ev)
     }
@@ -391,21 +409,39 @@ class MainActivity : Activity() {
     }
 
     /** Executa uma alteração no banco (thread de fundo) e redesenha a lista. */
-    private fun withTasks(change: (TaskStore) -> Unit) {
+    private fun withTasks(after: ((List<TaskState>) -> Unit)? = null, change: (TaskStore) -> Unit) {
         io.execute {
             change(tasks)
             val now = System.currentTimeMillis()
             val l = tasks.load(now)
             val total = tasks.focusTotalToday(now)
             runCatching { ReviewAlarm.schedule(applicationContext, tasks) } // próximo aviso de revisão
-            runOnUiThread { show(l); focusMinutesToday = total; refreshFocus() }
+            runOnUiThread { show(l); focusMinutesToday = total; refreshFocus(); after?.invoke(l) }
         }
     }
 
-    private fun toggleTask(s: TaskState) {
+    private fun toggleTask(s: TaskState, undoable: Boolean = true) {
         home.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
         val r = s.reviewInfo
-        withTasks { if (r != null) it.toggleReview(r.id, System.currentTimeMillis()) else it.toggle(s.task, System.currentTimeMillis()) }
+        val after = { list: List<TaskState> ->
+            val now = list.firstOrNull { if (r != null) it.reviewInfo?.id == r.id else it.reviewInfo == null && it.task.id == s.task.id }
+            val checked = now != null && ((now.checkedToday && !s.checkedToday) || now.monthCount > s.monthCount)
+            if (undoable && checked) showUndo(now!!) else hideUndo()
+        }
+        withTasks(after) { if (r != null) it.toggleReview(r.id, System.currentTimeMillis()) else it.toggle(s.task, System.currentTimeMillis()) }
+    }
+
+    // "✓ Marcada · Desfazer" por alguns segundos depois de marcar (toque sem querer não fica preso)
+    private val hideUndoRunnable = Runnable { hideUndo() }
+    private fun showUndo(s: TaskState) {
+        undoBar.removeCallbacks(hideUndoRunnable)
+        undoAction.setOnClickListener { hideUndo(); toggleTask(s, undoable = false) }
+        undoBar.visibility = View.VISIBLE
+        undoBar.postDelayed(hideUndoRunnable, 4000)
+    }
+    private fun hideUndo() {
+        undoBar.removeCallbacks(hideUndoRunnable)
+        undoBar.visibility = View.GONE
     }
 
     private fun addTask() {
@@ -420,7 +456,13 @@ class MainActivity : Activity() {
         s.reviewInfo?.let { r ->
             PopupMenu(this, anchor, Gravity.END).apply {
                 menu.add(0, 1, 0, getString(R.string.menu_delete_review))
-                setOnMenuItemClickListener { withTasks { st -> st.deleteReview(r.id) }; true }
+                setOnMenuItemClickListener {
+                    AlertDialog.Builder(this@MainActivity)
+                        .setMessage(getString(R.string.confirm_delete_review, s.task.title))
+                        .setPositiveButton(getString(R.string.delete)) { _, _ -> withTasks { st -> st.deleteReview(r.id) } }
+                        .setNegativeButton(getString(R.string.cancel), null).show()
+                    true
+                }
             }.show()
             return
         }
@@ -621,6 +663,19 @@ class MainActivity : Activity() {
         // Linha de baixo: [ busca ........ ] [♫][🐉][📖][＋]  — compacta, para a lista de tarefas ter mais espaço
         shortcuts = ShortcutBar(this, repo)
         home.addView(shortcuts.media, lp(MATCH, WRAP).apply { topMargin = dp(8) }) // ⏮ ⏯ ⏭ (toque longo no Spotify)
+        undoBar = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            background = cardBackground(stroke = Palette.BORDER, fill = Palette.CARD_2, radiusDp = 12)
+            setPadding(dp(14), dp(4), dp(4), dp(4))
+            visibility = View.GONE
+            addView(label(getString(R.string.undo_marked), 14f, Palette.TEXT), lp(0, WRAP, 1f))
+        }
+        undoAction = label(getString(R.string.undo), 14f, Palette.ACCENT, Fonts.medium).apply {
+            setPadding(dp(14), dp(10), dp(14), dp(10))
+        }
+        undoBar.addView(undoAction)
+        home.addView(undoBar, lp(MATCH, WRAP).apply { topMargin = dp(8) })
         val bottomRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
         bottomRow.addView(searchBar, lp(0, dp(48), 1f))
         bottomRow.addView(shortcuts, lp(WRAP, WRAP).apply { marginStart = dp(8) })
@@ -646,5 +701,6 @@ class MainActivity : Activity() {
         private const val REQ_CALENDAR = 10
         private const val REQ_NOTIF = 11
         private const val REQ_HOME = 12
+        const val EXTRA_SHOW_HIDDEN = "show_hidden"
     }
 }

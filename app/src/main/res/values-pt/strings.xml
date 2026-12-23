@@ -241,4 +241,12 @@
     <string name="settings_progress">Mostrar progresso do dia, mês e ano</string>
     <string name="cal_upcoming">Próximos</string>
     <string name="settings_classic_header">Relógio grande com folhinha do dia (visual clássico)</string>
+    <string name="undo_marked">✓ Marcada</string>
+    <string name="undo">Desfazer</string>
+    <string name="confirm_delete_review">Excluir a revisão “%1$s”?</string>
+    <string name="hidden_show">Mostrar apps ocultos</string>
+    <string name="st_hide">Ocultar</string>
+    <string name="settings_show_rom">Mostrar armazenamento (ROM)</string>
+    <string name="settings_show_ram">Mostrar memória (RAM)</string>
+    <string name="settings_show_bat">Mostrar bateria (BAT)</string>
 </resources>
