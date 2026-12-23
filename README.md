@@ -6,7 +6,7 @@
 ![Kotlin](https://img.shields.io/badge/Kotlin-Views-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)
 ![APK](https://img.shields.io/badge/APK-~100_KB-6340DA?style=for-the-badge)
 ![Dependencies](https://img.shields.io/badge/dependencies-zero-F87C45?style=for-the-badge)
-![Version](https://img.shields.io/badge/version-0.9.1-444365?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-0.9.2-444365?style=for-the-badge)
 
 **A home screen that is a to-do list.**
 *Daily goals with streaks, monthly goals, a focus timer, spaced-repetition reviews and a calendar — in a tiny launcher you can drive with the volume keys.*
