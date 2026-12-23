@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Theme.Foco" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/foco_bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowShowWallpaper">false</item>
+        <item name="android:colorAccent">@color/foco_accent</item>
+        <item name="android:colorPrimary">@color/foco_accent</item>
+        <!-- sem a faixa cinza que o Android põe atrás dos botões de navegação (API 29+) -->
+        <item name="android:enforceNavigationBarContrast" tools:targetApi="29">false</item>
+        <item name="android:enforceStatusBarContrast" tools:targetApi="29">false</item>
+    </style>
+</resources>

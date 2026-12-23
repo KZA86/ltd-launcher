@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos em inglês (padrão). Tradução em português: values-pt/strings.xml -->
+<resources>
+    <string name="app_name" translatable="false">To!Do</string>
+
+    <!-- comum -->
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="edit">Edit</string>
+    <string name="close">Close</string>
+    <string name="ok">OK</string>
+
+    <!-- home -->
+    <string name="search_hint">search…</string>
+    <string name="greet_morning">good morning</string>
+    <string name="greet_afternoon">good afternoon</string>
+    <string name="greet_evening">good evening</string>
+    <string name="sec_priorities">PRIORITIES</string>
+    <string name="sec_reviews">REVIEWS</string>
+    <string name="sec_today">TODAY</string>
+    <string name="sec_daily">DAILY GOALS</string>
+    <string name="sec_monthly">MONTHLY GOALS</string>
+    <string name="empty_title">Nothing here yet.</string>
+    <string name="empty_hint">Tap + to add a task or goal.</string>
+    <string name="add">add</string>
+    <string name="vol_on">◉ VOL  ↓↑ move · hold ↓ check</string>
+    <string name="vol_off">○ VOL</string>
+    <string name="tag_study">study</string>
+    <string name="tag_focus_today">⏱ %1$d min today</string>
+    <string name="tag_reviews_on_done">↻ %1$d reviews when done</string>
+    <string name="tag_review_of">review · %1$s</string>
+    <string name="tag_checked_until">checked · frees up at %1$s</string>
+    <plurals name="tag_best">
+        <item quantity="one">best %1$d day</item>
+        <item quantity="other">best %1$d days</item>
+    </plurals>
+    <plurals name="tag_overdue">
+        <item quantity="one">%1$d day late</item>
+        <item quantity="other">%1$d days late</item>
+    </plurals>
+    <string name="progress_day">DAY</string>
+    <string name="progress_month">MONTH</string>
+    <string name="progress_year">YEAR</string>
+
+    <!-- menu da tarefa -->
+    <string name="menu_pin">★ Pin as priority</string>
+    <string name="menu_unpin">Remove from priorities</string>
+    <string name="menu_focus">▶ Start focus (%1$d min)</string>
+    <string name="menu_history">View history (heatmap)</string>
+    <string name="menu_delete_review">Delete this review</string>
+    <string name="confirm_delete_task">Delete “%1$s”? Its streak and focus history are deleted too.</string>
+    <string name="toast_max_priorities">You already have 3 priorities. Remove one first.</string>
+    <string name="toast_priority_as_task">You already have 3 priorities; added as a regular task.</string>
+
+    <!-- diálogo de tarefa -->
+    <string name="dlg_new_task">New task</string>
+    <string name="dlg_edit">Edit</string>
+    <string name="dlg_task_hint">What needs to be done?</string>
+    <string name="dlg_task_required">Write what needs to be done</string>
+    <string name="kind_once">Today\'s task</string>
+    <string name="kind_daily">Daily goal (keeps a 🔥 streak)</string>
+    <string name="kind_monthly">Monthly goal (N times a month)</string>
+    <string name="dlg_times_month">Times per month:</string>
+    <string name="dlg_study">Study task (enables ▶ focus timer)</string>
+    <string name="dlg_review">Review reminder (after it\'s done):</string>
+    <string name="dlg_review_all">all</string>
+
+    <!-- revisões -->
+    <string name="step_1d">1 day</string>
+    <string name="step_3d">3 days</string>
+    <string name="step_7d">7 days</string>
+    <string name="step_15d">15 days</string>
+    <string name="step_1m">1 month</string>
+    <string name="step_45d">1½ months</string>
+    <string name="step_2m">2 months</string>
+    <string name="review_channel">Reviews</string>
+    <plurals name="review_due_title">
+        <item quantity="one">%1$d review for today</item>
+        <item quantity="other">%1$d reviews for today</item>
+    </plurals>
+    <string name="review_due_text">Open To!Do to see what to review.</string>
+
+    <!-- timer de foco -->
+    <string name="focus_free">Free focus</string>
+    <string name="focus_section">FOCUS</string>
+    <string name="break_section">BREAK</string>
+    <string name="focus_stop">stop</string>
+    <string name="focus_break_of">%1$d min break</string>
+    <string name="focus_done">Session done ✓  %1$s</string>
+    <string name="focus_break_done">Break is over</string>
+    <string name="focus_offer_break">break %1$d min</string>
+    <string name="focus_offer_focus">focus %1$d min</string>
+    <string name="focus_today_total">today: %1$d min of focus</string>
+    <string name="focus_ch_running">Focus in progress</string>
+    <string name="focus_ch_done">Focus finished</string>
+    <string name="focus_notif_title">Focus · %1$s</string>
+    <string name="focus_notif_break">Break</string>
+    <string name="focus_notif_text">Focus session in progress</string>
+    <string name="focus_notif_break_text">Breathe. The break ends on its own.</string>
+    <string name="focus_notif_stop">Stop</string>
+    <string name="focus_notif_done_title">Session done · %1$d min</string>
+    <string name="focus_notif_done_text">%1$s — take a %2$d min break?</string>
+    <string name="focus_notif_break_over">Ready for another session?</string>
+
+    <!-- mapa de calor -->
+    <string name="heat_stats">🔥 %1$d in a row   ·   best %2$d   ·   total %3$d</string>
+    <string name="heat_legend">last %1$d weeks · purple = done</string>
+
+    <!-- lista de apps -->
+    <string name="drawer_hint">search apps…</string>
+    <string name="drawer_folders">FOLDERS</string>
+    <string name="drawer_none">no app found · type ? to see the commands</string>
+    <string name="drawer_command">COMMAND</string>
+    <string name="drawer_commands">COMMANDS</string>
+    <string name="app_move">Move to folder…</string>
+    <string name="app_new_folder">New folder with this app</string>
+    <string name="app_out_folder">Remove from folder</string>
+    <string name="app_hide">Hide</string>
+    <string name="app_show">Show in list</string>
+    <string name="app_info">App info</string>
+    <string name="app_uninstall">Uninstall</string>
+    <string name="folder_rename">Rename</string>
+    <string name="folder_delete">Delete folder (apps go back to the list)</string>
+    <string name="folder_delete_confirm">Delete folder “%1$s”? The apps are not uninstalled.</string>
+    <string name="folder_new">New folder</string>
+    <string name="folder_new_item">+ New folder…</string>
+    <string name="folder_rename_title">Rename folder</string>
+    <string name="folder_move_title">Move “%1$s” to</string>
+
+    <!-- atalhos -->
+    <string name="sc_choose">choose</string>
+    <string name="sc_not_installed">not installed</string>
+    <string name="sc_title">Shortcut</string>
+    <string name="sc_empty">(leave empty)</string>
+    <string name="sc_change_app">Change app</string>
+    <string name="sc_change_emoji">Change emoji</string>
+    <string name="sc_no_emoji">No emoji</string>
+    <string name="sc_emoji_title">Shortcut emoji</string>
+    <string name="sc_emoji_other">Type another…</string>
+    <string name="sc_emoji_hint">paste or type an emoji</string>
+    <string-array name="sc_emoji_options">
+        <item>💬 comics</item>
+        <item>🗯️ manga</item>
+        <item>🐉 manhwa/fantasy</item>
+        <item>📖 open book</item>
+        <item>📚 books</item>
+        <item>📕 book</item>
+        <item>🎧 audio</item>
+        <item>🎮 game</item>
+        <item>🏋️ workout</item>
+        <item>📝 notes</item>
+        <item>✨ highlight</item>
+    </string-array>
+
+    <!-- ROM · RAM · BAT -->
+    <string name="st_free">free</string>
+    <string name="st_move_to">Move %1$s to:</string>
+    <string name="corner_top_start">Top · left</string>
+    <string name="corner_top_end">Top · right</string>
+    <string name="corner_bottom_start">Bottom · left</string>
+    <string name="corner_bottom_end">Bottom · right</string>
+
+    <!-- calendário -->
+    <string name="cal_month">MONTH</string>
+    <string name="cal_week">WEEK</string>
+    <string name="cal_today">today</string>
+    <string name="cal_new_event">event</string>
+    <string name="cal_no_events">No events.</string>
+    <string name="cal_all_day">all day</string>
+    <string name="cal_untitled">(untitled)</string>
+    <string name="cal_permission_text">To show your Google Calendar events, the launcher needs to read the calendar on this phone.</string>
+    <string name="cal_permission_button">Allow calendar access</string>
+
+    <!-- comandos -->
+    <string name="cmd_new_priority">new priority: %1$s</string>
+    <string name="cmd_new_review">new task with reviews (1 day to 2 months): %1$s</string>
+    <string name="cmd_new_study">new study task: %1$s</string>
+    <string name="cmd_new_daily">new daily goal: %1$s</string>
+    <string name="cmd_new_monthly">new monthly goal: %1$s (%2$d×)</string>
+    <string name="cmd_new_task">new task: %1$s</string>
+    <string name="cmd_focus">start a %1$d min focus</string>
+    <string name="cmd_calendar">open the calendar</string>
+    <string name="cmd_help">available commands</string>
+    <string-array name="cmd_help_rows">
+        <item>t text|today\'s task</item>
+        <item>p text|priority (max. 3)</item>
+        <item>e text|study task (with ▶ timer)</item>
+        <item>r text|study with reviews 1 day…2 months</item>
+        <item>d text|daily goal (🔥 streak)</item>
+        <item>m text 10|monthly goal (10 times)</item>
+        <item>focus 25|focus timer (minutes)</item>
+        <item>calendar|opens the calendar</item>
+        <item>\?|this help</item>
+    </string-array>
+    <string name="sc_media_controls">⏯ Media controls</string>
+    <string name="sc_icon_logo">Icon: app logo</string>
+    <string name="settings_title">Settings</string>
+    <string name="settings_colors">COLORS</string>
+    <string name="settings_colors_night">Editing the dark theme (switch the phone to light mode to edit the light one).</string>
+    <string name="settings_colors_day">Editing the light theme (switch the phone to dark mode to edit the dark one).</string>
+    <string name="color_bg">Background</string>
+    <string name="color_card">Cards</string>
+    <string name="color_card2">Cards (gradient top)</string>
+    <string name="color_border">Borders</string>
+    <string name="color_text">Text</string>
+    <string name="color_muted">Secondary text</string>
+    <string name="color_dim">Faint text</string>
+    <string name="color_accent">Accent (bullets, arrows, selection)</string>
+    <string name="color_accent_soft">Accent background</string>
+    <string name="color_on_accent">Text on accent</string>
+    <string name="color_green">Green (goal reached, battery)</string>
+    <string name="color_amber">Amber (streak, warnings)</string>
+    <string name="color_red">Red (alerts)</string>
+    <string name="colors_reset_all">Reset all colors</string>
+    <string name="colors_reset_confirm">Go back to the default colors for this theme?</string>
+    <string name="color_default">Default</string>
+    <string name="color_invalid">Use #RRGGBB, e.g. #6340DA</string>
+    <string name="settings_drawer">APP LIST</string>
+    <string name="settings_drawer_icons">Show app icons in the list</string>
+    <string name="settings_hidden">HIDDEN APPS</string>
+    <string name="settings_hidden_note">Hidden apps never show in the list. Hold Vol↑ in the app list to see them.</string>
+    <string name="pw_title">Hidden apps</string>
+    <string name="pw_enter">Password</string>
+    <string name="pw_forgot">Forgot?</string>
+    <string name="pw_wrong">Wrong password</string>
+    <string name="pw_set">Set password</string>
+    <string name="pw_change">Change password</string>
+    <string name="pw_remove">Remove password</string>
+    <string name="pw_new">New password (min. 4)</string>
+    <string name="pw_confirm">Repeat the password</string>
+    <string name="pw_too_short">At least 4 characters</string>
+    <string name="pw_mismatch">Passwords don\'t match</string>
+    <string name="pw_saved">Password saved</string>
+    <string name="pw_removed">Password removed</string>
+    <string name="pw_question">Recovery question</string>
+    <string name="pw_question_change">Change recovery question</string>
+    <string name="pw_question_hint">Question (e.g. My first pet\'s name?)</string>
+    <string name="pw_answer_hint">Answer</string>
+    <string name="pw_skip">Skip</string>
+    <string name="pw_no_question">No recovery question was set.</string>
+    <string name="pw_answer_wrong">Wrong answer</string>
+    <string name="drawer_hidden_section">HIDDEN APPS · hold Vol↑ to hide</string>
+    <string name="hidden_hint">Hidden. Hold Vol↑ in the app list to see hidden apps.</string>
+    <string name="hidden_none">No hidden apps.</string>
+    <string name="settings_data">Data</string>
+    <string name="settings_data_note">Tasks, goals, history and settings in one file. Use it as a backup or to move to another phone.</string>
+    <string name="data_export">Export data</string>
+    <string name="data_import">Import data</string>
+    <string name="data_exported">Data exported</string>
+    <string name="data_import_confirm">Replace all current data with the file\'s? The launcher will restart.</string>
+    <string name="data_bad_file">This file is not a To!Do backup</string>
+    <string name="data_failed">Something went wrong</string>
+</resources>

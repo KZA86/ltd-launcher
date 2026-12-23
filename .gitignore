@@ -1,0 +1,24 @@
+# Gradle / build
+.gradle/
+build/
+/captures
+.externalNativeBuild
+.cxx
+.kotlin/
+
+# Local (SDK path of each machine)
+local.properties
+
+# Signing — NEVER commit the key or the passwords
+keystore.properties
+*.jks
+*.keystore
+
+# Built APKs
+*.apk
+*.aab
+
+# IDE
+*.iml
+/.idea/
+.DS_Store

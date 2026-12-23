@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logo do to!do como relógio: mostrador discreto (anel + marcas 3/6/9 h), ✓ creme cujos braços são os
+     ponteiros de hora e minuto (~10h10) e "!" laranja como ponteiro dos segundos (0°), com o ponto no V = eixo.
+     Traços esguios; a perna laranja afina perto do eixo e alarga na ponta.
+     Paleta: #6340DA (fundo) · #EBDFD3 (✓/mostrador) · #F87C45 (segundos). Raio máximo 32,4 (zona segura: 33). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- mostrador -->
+    <path android:pathData="M54,22.5a31.5,31.5 0 1,0 0.01,0"
+        android:strokeColor="#6EEBDFD3" android:strokeWidth="1.8" android:fillColor="#00000000" />
+    <path android:pathData="M81,54 L83.4,54 M54,81 L54,83.4 M27,54 L24.6,54"
+        android:strokeColor="#AAEBDFD3" android:strokeWidth="1.8" android:strokeLineCap="round" />
+    <!-- ✓ = ponteiros de hora e minuto -->
+    <path android:pathData="M41.5,41.5 L54,54 L72.23,34.63"
+        android:strokeColor="#EBDFD3" android:strokeWidth="5.2"
+        android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000" />
+    <!-- ponteiro dos segundos: 1,8 de largura no eixo, 5 na ponta -->
+    <path android:pathData="M53.1,45.6 L51.5,28.8 A2.5,2.5 0 0,1 56.5,28.8 L54.9,45.6 A0.9,0.9 0 0,1 53.1,45.6 Z"
+        android:fillColor="#F87C45" />
+    <!-- eixo: contorno roxo fino + ponto laranja no V -->
+    <path android:pathData="M54,48.2a5.8,5.8 0 1,0 0.01,0" android:fillColor="#6340DA" />
+    <path android:pathData="M54,49.6a4.4,4.4 0 1,0 0.01,0" android:fillColor="#F87C45" />
+</vector>
